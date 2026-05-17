@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variété Store | Prêt-à-porter & Accessoires de Luxe</title>
+    <meta name="description" content="Découvrez la collection haut de gamme de Variété Store. Manteaux en laine, costumes de luxe, robes en soie sauvage.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#c5a880',
+                            500: '#a98d65',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glassmorphism {
+            background: rgba(251, 251, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.6);
+            color: transparent;
+        }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-[#fbfbf9] text-zinc-900 font-sans min-h-screen flex flex-col selection:bg-black selection:text-white">
+
+    <!-- TOP BAR ANNOUNCEMENT -->
+    <div class="bg-black text-white text-[10px] uppercase font-bold tracking-[0.2em] py-2.5 text-center px-4 relative z-50">
+        Livraison express offerte en France métropolitaine
+    </div>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-40 w-full border-b border-zinc-150 glassmorphism transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="p-2 -ml-2 lg:hidden text-zinc-800 hover:text-black">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#" class="flex flex-col items-center">
+                <span class="text-xl md:text-2xl font-black tracking-[0.25em] text-black uppercase font-display">VARIÉTÉ</span>
+                <span class="text-[7px] tracking-[0.4em] text-zinc-500 uppercase -mt-1 font-semibold">STORE</span>
+            </a>
+
+            <!-- Desktop Nav Menu Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-wider text-zinc-800">
+                <a href="#" class="hover:text-gold-400 transition-colors">Nouveautés</a>
+                
+                <!-- Homme Dropdown -->
+                <div class="relative group py-4">
+                    <a href="#" class="hover:text-gold-400 transition-colors flex items-center gap-1">
+                        <span>Homme</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <!-- Dropdown Panel -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full w-[380px] bg-white border border-zinc-150 shadow-xl rounded-sm p-5 grid grid-cols-2 gap-6 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Collections</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="costumes.html" class="hover:text-gold-400 transition-colors">Costumes Tailleur</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Manteaux & Vestes</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Chemises en Lin</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Cachemire & Pulls</a>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Éditoriaux</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="#" class="hover:text-gold-400 transition-colors">Nouveautés Homme</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Le Savoir-Faire</a>
+                                <a href="#" class="hover:text-gold-400 text-red-500 transition-colors">Les Pièces Rares</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Femme Dropdown -->
+                <div class="relative group py-4">
+                    <a href="#" class="hover:text-gold-400 transition-colors flex items-center gap-1">
+                        <span>Femme</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <!-- Dropdown Panel -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full w-[380px] bg-white border border-zinc-150 shadow-xl rounded-sm p-5 grid grid-cols-2 gap-6 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Collections</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="#" class="hover:text-gold-400 transition-colors">Robes en Soie</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Tailleurs & Vestes</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Cachemire & Pulls</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Robes de Cocktail</a>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Éditoriaux</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="#" class="hover:text-gold-400 transition-colors">Nouveautés Femme</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Tendances de Saison</a>
+                                <a href="#" class="hover:text-gold-400 text-red-500 transition-colors">Offres Privées</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enfant Dropdown -->
+                <div class="relative group py-4">
+                    <a href="#" class="hover:text-gold-400 transition-colors flex items-center gap-1">
+                        <span>Enfant</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <!-- Dropdown Panel -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full w-[380px] bg-white border border-zinc-150 shadow-xl rounded-sm p-5 grid grid-cols-2 gap-6 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Collections</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="#" class="hover:text-gold-400 transition-colors">Barboteuses en Gaze</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Cachemire Bébé</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Robes Coton Bio</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Ensembles en Lin</a>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Éditoriaux</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="#" class="hover:text-gold-400 transition-colors">Nouveautés Enfant</a>
+                                <a href="#" class="hover:text-gold-400 transition-colors">Coton Biologique</a>
+                                <a href="#" class="hover:text-gold-400 text-red-500 transition-colors">Cadeaux de Naissance</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="hover:text-gold-400 transition-colors">À Propos</a>
+                <a href="journal.html" class="hover:text-gold-400 transition-colors">Le Journal</a>
+            </nav>
+
+            <!-- Utilities (Search, Favorites, Cart) -->
+            <div class="flex items-center gap-2 md:gap-4 text-zinc-800">
+                <button class="p-2 hover:text-gold-400 transition-colors hidden sm:block">
+                    <i data-lucide="search" class="w-4.5 h-4.5"></i>
+                </button>
+                <button class="p-2 hover:text-gold-400 transition-colors relative">
+                    <i data-lucide="heart" class="w-4.5 h-4.5"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-gold-400 rounded-full"></span>
+                </button>
+                <button id="cart-btn" class="p-2 hover:text-gold-400 transition-colors relative flex items-center">
+                    <i data-lucide="shopping-bag" class="w-4.5 h-4.5"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 w-4 h-4 bg-black text-white text-[8px] font-black rounded-full flex items-center justify-center">2</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 space-y-24 md:space-y-32 pb-24">
+        
+        <!-- 1. HERO SECTION -->
+        <section class="relative w-full aspect-[16/10] md:aspect-[21/9] min-h-[450px] bg-zinc-900 rounded-sm overflow-hidden flex items-center mt-6">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <img 
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop" 
+                alt="Lifestyle Banner" 
+                class="absolute inset-0 w-full h-full object-cover object-[center_35%]"
+            >
+            <div class="relative max-w-2xl px-6 md:px-16 z-20 space-y-6 text-white">
+                <span class="text-[9px] md:text-xs font-black uppercase tracking-widest bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full inline-block">
+                    Nouvelle Collection 2026
+                </span>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-tight uppercase font-display">
+                    Exprime ton style.<br>Porte la différence.
+                </h1>
+                <p class="text-xs md:text-sm font-medium leading-relaxed max-w-lg text-zinc-200">
+                    Une collection intemporelle alliant la rigueur des coupes traditionnelles à l'énergie de l'élégance urbaine contemporaine.
+                </p>
+                <div class="pt-2">
+                    <a href="#" onclick="triggerConfetti()" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black font-bold uppercase tracking-wider text-xs hover:bg-zinc-100 transition-all rounded-xs hover:shadow-lg">
+                        <span>Découvrir la collection</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. POPULAR CATEGORIES -->
+        <section class="space-y-8">
+            <div class="text-center md:text-left space-y-2">
+                <span class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">Catégories</span>
+                <h2 class="text-xl md:text-2xl font-black uppercase tracking-wider font-display">Collections Populaires</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Femme -->
+                <div class="relative aspect-[3/4] rounded-sm overflow-hidden group bg-zinc-100">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop" alt="Collection Femme" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+                    <div class="absolute bottom-6 left-6 right-6 z-20 flex justify-between items-end text-white">
+                        <div>
+                            <h3 class="text-lg font-bold uppercase tracking-wider font-display">Femme</h3>
+                            <p class="text-[10px] text-zinc-400 font-semibold uppercase">128 articles</p>
+                        </div>
+                        <a href="#" class="p-3 bg-white text-black rounded-full hover:scale-105 transition-transform shadow-lg">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Homme -->
+                <div class="relative aspect-[3/4] rounded-sm overflow-hidden group bg-zinc-100">
+                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=600&auto=format&fit=crop" alt="Collection Homme" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+                    <div class="absolute bottom-6 left-6 right-6 z-20 flex justify-between items-end text-white">
+                        <div>
+                            <h3 class="text-lg font-bold uppercase tracking-wider font-display">Homme</h3>
+                            <p class="text-[10px] text-zinc-400 font-semibold uppercase">94 articles</p>
+                        </div>
+                        <a href="#" class="p-3 bg-white text-black rounded-full hover:scale-105 transition-transform shadow-lg">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Accessoires -->
+                <div class="relative aspect-[3/4] rounded-sm overflow-hidden group bg-zinc-100">
+                    <img src="https://images.unsplash.com/photo-1509319117193-57bab727e09d?q=80&w=600&auto=format&fit=crop" alt="Collection Accessoires" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+                    <div class="absolute bottom-6 left-6 right-6 z-20 flex justify-between items-end text-white">
+                        <div>
+                            <h3 class="text-lg font-bold uppercase tracking-wider font-display">Accessoires</h3>
+                            <p class="text-[10px] text-zinc-400 font-semibold uppercase">47 articles</p>
+                        </div>
+                        <a href="#" class="p-3 bg-white text-black rounded-full hover:scale-105 transition-transform shadow-lg">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRENDING PRODUCTS -->
+        <section class="space-y-8">
+            <div class="flex justify-between items-end">
+                <div class="space-y-2">
+                    <span class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">Le Dressing Idéal</span>
+                    <h2 class="text-xl md:text-2xl font-black uppercase tracking-wider font-display">Produits Tendance</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-wider hover:text-gold-400 transition-colors">
+                    <span>Tout voir</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Product 1 -->
+                <div class="bg-white border border-zinc-150 rounded-sm overflow-hidden group flex flex-col justify-between p-3 relative shadow-xs hover:shadow-md transition-shadow">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-zinc-50 rounded-xs mb-3">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=600&auto=format&fit=crop" alt="Costume ajusté" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
+                        <button onclick="toggleWish(this)" class="absolute top-2.5 right-2.5 p-2 bg-white/90 backdrop-blur-xs rounded-full border border-zinc-200 text-zinc-400 hover:text-red-500 transition-colors shadow-xs z-20">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-[8px] text-zinc-400 font-bold uppercase tracking-widest">
+                            <span>Homme</span>
+                            <span class="flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i> 4.9</span>
+                        </div>
+                        <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-950 line-clamp-1">Costume Ajusté Double Boutonnage</h3>
+                        <p class="text-xs font-bold text-black pt-1">389,00 €</p>
+                    </div>
+                    <button onclick="addToCart('Costume Ajusté Double Boutonnage', 389.00)" class="w-full mt-3 flex items-center justify-center gap-2 py-2 bg-black text-white hover:bg-zinc-800 transition-colors text-[9px] font-bold uppercase tracking-wider rounded-xs">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        <span>Ajout rapide</span>
+                    </button>
+                </div>
+                <!-- Product 2 -->
+                <div class="bg-white border border-zinc-150 rounded-sm overflow-hidden group flex flex-col justify-between p-3 relative shadow-xs hover:shadow-md transition-shadow">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-zinc-50 rounded-xs mb-3">
+                        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=600&auto=format&fit=crop" alt="Robe soie" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
+                        <button onclick="toggleWish(this)" class="absolute top-2.5 right-2.5 p-2 bg-white/90 backdrop-blur-xs rounded-full border border-zinc-200 text-zinc-400 hover:text-red-500 transition-colors shadow-xs z-20">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-[8px] text-zinc-400 font-bold uppercase tracking-widest">
+                            <span>Femme</span>
+                            <span class="flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i> 4.8</span>
+                        </div>
+                        <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-950 line-clamp-1">Robe en Soie Sauvage Fluide</h3>
+                        <p class="text-xs font-bold text-black pt-1">299,00 €</p>
+                    </div>
+                    <button onclick="addToCart('Robe en Soie Sauvage Fluide', 299.00)" class="w-full mt-3 flex items-center justify-center gap-2 py-2 bg-black text-white hover:bg-zinc-800 transition-colors text-[9px] font-bold uppercase tracking-wider rounded-xs">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        <span>Ajout rapide</span>
+                    </button>
+                </div>
+                <!-- Product 3 -->
+                <div class="bg-white border border-zinc-150 rounded-sm overflow-hidden group flex flex-col justify-between p-3 relative shadow-xs hover:shadow-md transition-shadow">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-zinc-50 rounded-xs mb-3">
+                        <img src="https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?q=80&w=600&auto=format&fit=crop" alt="Cachemire" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
+                        <button onclick="toggleWish(this)" class="absolute top-2.5 right-2.5 p-2 bg-white/90 backdrop-blur-xs rounded-full border border-zinc-200 text-zinc-400 hover:text-red-500 transition-colors shadow-xs z-20">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-[8px] text-zinc-400 font-bold uppercase tracking-widest">
+                            <span>Femme</span>
+                            <span class="flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i> 5.0</span>
+                        </div>
+                        <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-950 line-clamp-1">Pull en Cachemire Col Roulé</h3>
+                        <p class="text-xs font-bold text-black pt-1">189,00 €</p>
+                    </div>
+                    <button onclick="addToCart('Pull en Cachemire Col Roulé', 189.00)" class="w-full mt-3 flex items-center justify-center gap-2 py-2 bg-black text-white hover:bg-zinc-800 transition-colors text-[9px] font-bold uppercase tracking-wider rounded-xs">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        <span>Ajout rapide</span>
+                    </button>
+                </div>
+                <!-- Product 4 -->
+                <div class="bg-white border border-zinc-150 rounded-sm overflow-hidden group flex flex-col justify-between p-3 relative shadow-xs hover:shadow-md transition-shadow">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-zinc-50 rounded-xs mb-3">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop" alt="Veste" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
+                        <span class="absolute top-2 left-2 bg-red-500 text-white text-[8px] font-bold px-2 py-0.5 rounded-xs tracking-wider uppercase">PROMO</span>
+                        <button onclick="toggleWish(this)" class="absolute top-2.5 right-2.5 p-2 bg-white/90 backdrop-blur-xs rounded-full border border-zinc-200 text-zinc-400 hover:text-red-500 transition-colors shadow-xs z-20">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-[8px] text-zinc-400 font-bold uppercase tracking-widest">
+                            <span>Homme</span>
+                            <span class="flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i> 4.7</span>
+                        </div>
+                        <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-950 line-clamp-1">Manteau Oversize en Laine Vierge</h3>
+                        <p class="text-xs font-bold text-black pt-1">249,00 € <span class="text-[10px] text-zinc-450 line-through font-normal pl-1.5">320,00 €</span></p>
+                    </div>
+                    <button onclick="addToCart('Manteau Oversize en Laine Vierge', 249.00)" class="w-full mt-3 flex items-center justify-center gap-2 py-2 bg-black text-white hover:bg-zinc-800 transition-colors text-[9px] font-bold uppercase tracking-wider rounded-xs">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        <span>Ajout rapide</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LIFESTYLE MIDDLE SPLIT SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-zinc-950 text-white rounded-sm overflow-hidden">
+            <div class="relative aspect-square lg:aspect-auto min-h-[400px]">
+                <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=800&auto=format&fit=crop" alt="Nouvelle collection" class="absolute inset-0 w-full h-full object-cover object-[center_20%]">
+            </div>
+            <div class="p-8 md:p-16 flex flex-col justify-center space-y-6">
+                <span class="text-[10px] text-gold-400 font-bold uppercase tracking-widest">Nouvelle Collection Tailleur</span>
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight font-display leading-tight">L'Élégance masculine redéfinie.</h2>
+                <p class="text-xs md:text-sm text-zinc-400 leading-relaxed max-w-md">
+                    Découvrez nos costumes croisés aux finitions artisanales, confectionnés dans des laines italiennes prestigieuses. Une coupe structurée pensée pour affirmer votre présence.
+                </p>
+                <div class="pt-2">
+                    <a href="#" class="inline-flex items-center gap-3 px-8 py-3.5 bg-white text-black text-xs font-bold uppercase tracking-wider hover:bg-zinc-100 transition-all rounded-xs">
+                        <span>Voir les pièces</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TESTIMONIALS -->
+        <section class="py-16 bg-zinc-50 rounded-sm border border-zinc-150 space-y-12">
+            <div class="text-center space-y-2">
+                <span class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">Avis Clients</span>
+                <h2 class="text-xl md:text-2xl font-black uppercase tracking-wider font-display">Ils Parlent de Nous</h2>
+            </div>
+            <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Quote 1 -->
+                <div class="bg-white p-6 md:p-8 rounded-sm shadow-xs border border-zinc-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <i data-lucide="quote" class="w-8 h-8 text-gold-400/20"></i>
+                        <p class="text-xs md:text-sm text-zinc-600 leading-relaxed italic">
+                            "Le manteau en laine vierge est une merveille. La coupe oversize est parfaitement équilibrée et la qualité du tissu rivalise avec les plus grandes maisons de luxe parisiennes."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-50 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-900 uppercase">Eléonore R.</h4>
+                            <p class="text-[10px] text-zinc-400 mt-0.5 font-medium">Styliste Freelance</p>
+                        </div>
+                        <div class="flex text-amber-400">
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quote 2 -->
+                <div class="bg-white p-6 md:p-8 rounded-sm shadow-xs border border-zinc-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <i data-lucide="quote" class="w-8 h-8 text-gold-400/20"></i>
+                        <p class="text-xs md:text-sm text-zinc-600 leading-relaxed italic">
+                            "J'ai commandé le costume croisé bleu minuit. Le tissu super 120s est d'une légèreté et d'une tenue impeccables. Les finitions faites à la main sont bluffantes."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-50 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-900 uppercase">Jean-Baptiste M.</h4>
+                            <p class="text-[10px] text-zinc-400 mt-0.5 font-medium">Directeur de Cabinet</p>
+                        </div>
+                        <div class="flex text-amber-400">
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quote 3 -->
+                <div class="bg-white p-6 md:p-8 rounded-sm shadow-xs border border-zinc-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <i data-lucide="quote" class="w-8 h-8 text-gold-400/20"></i>
+                        <p class="text-xs md:text-sm text-zinc-600 leading-relaxed italic">
+                            "Excellent service client et livraison express soignée. Le pull en cachemire est incroyablement doux et épais. Variété Store est devenu ma nouvelle adresse favorite."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-50 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-900 uppercase">Valérie K.</h4>
+                            <p class="text-[10px] text-zinc-400 mt-0.5 font-medium">Auteure & Créatrice</p>
+                        </div>
+                        <div class="flex text-amber-400">
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-gold-400 text-gold-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 text-zinc-400 border-t border-zinc-900 pt-16 pb-8 font-sans mt-auto">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pb-12 border-b border-zinc-900 grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="flex items-start gap-4">
+                <div class="p-3 rounded-full bg-zinc-900 text-white">
+                    <i data-lucide="truck" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white">Livraison Express</h4>
+                    <p class="text-xs text-zinc-500 mt-1">Offerte dès 150 € d'achat. Expédiée sous 24-48 heures.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="p-3 rounded-full bg-zinc-900 text-white">
+                    <i data-lucide="refresh-cw" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white">Retours Simples</h4>
+                    <p class="text-xs text-zinc-500 mt-1">Échanges et retours offerts sous 30 jours à compter de la réception.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="p-3 rounded-full bg-zinc-900 text-white">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white">Paiement 100% Sécurisé</h4>
+                    <p class="text-xs text-zinc-500 mt-1">Protocoles SSL cryptés via Stripe, Apple Pay, Google Pay.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 pb-12 border-b border-zinc-900">
+            <div class="lg:col-span-4 space-y-6">
+                <a href="#" class="inline-block">
+                    <span class="text-xl md:text-2xl font-black tracking-[0.25em] text-white uppercase font-display">VARIÉTÉ</span>
+                    <span class="block text-[8px] tracking-[0.4em] text-zinc-600 uppercase -mt-1 font-semibold">STORE</span>
+                </a>
+                <p class="text-xs text-zinc-500 max-w-sm leading-relaxed">
+                    Inscrivez-vous à notre lettre d'informations pour recevoir en avant-première nos nouvelles collections et des offres exclusives.
+                </p>
+                <form onsubmit="alert('Merci pour votre inscription !'); return false;" class="relative flex items-center">
+                    <i data-lucide="mail" class="w-4 h-4 text-zinc-600 absolute left-3"></i>
+                    <input type="email" placeholder="Votre adresse email" required class="w-full bg-zinc-900 border border-zinc-800 py-3 pl-10 pr-12 text-xs text-white rounded-xs focus:outline-hidden focus:border-zinc-500 placeholder-zinc-600">
+                    <button type="submit" class="absolute right-1.5 p-2 bg-white text-black hover:bg-zinc-200 transition-colors rounded-xs">
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-white">Collections</h5>
+                    <ul class="space-y-2.5 text-xs text-zinc-500">
+                        <li><a href="#" class="hover:text-white transition-colors">Homme</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Femme</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Accessoires</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Nouveautés</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-white">Service Client</h5>
+                    <ul class="space-y-2.5 text-xs text-zinc-500">
+                        <li><a href="#" class="hover:text-white transition-colors">Contactez-nous</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Suivi de Commande</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Livraison & Retours</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-white">La Maison</h5>
+                    <ul class="space-y-2.5 text-xs text-zinc-500">
+                        <li><a href="#" class="hover:text-white transition-colors">Notre Histoire</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Éco-responsabilité</a></li>
+                        <li><a href="journal.html" class="hover:text-white transition-colors">Le Journal</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-white">Légal</h5>
+                    <ul class="space-y-2.5 text-xs text-zinc-500">
+                        <li><a href="#" class="hover:text-white transition-colors">CGV</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Confidentialité</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Mentions Légales</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-8 flex flex-col md:flex-row items-center justify-between text-[10px] text-zinc-600 gap-4">
+            <span>© 2026 Variété Store. Tous droits réservés.</span>
+            <div class="flex gap-4">
+                <a href="#" class="hover:underline">Conditions d'Utilisation</a>
+                <a href="#" class="hover:underline">Paramètres des Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-IN SIDE CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none hidden">
+        <!-- Overlay -->
+        <div id="cart-overlay" class="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300 opacity-0 cursor-pointer pointer-events-auto"></div>
+        <!-- Panel -->
+        <div id="cart-panel" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl p-6 md:p-8 flex flex-col justify-between transition-transform duration-300 translate-x-full pointer-events-auto">
+            <div class="flex items-center justify-between border-b border-zinc-150 pb-4">
+                <h3 class="text-sm font-black uppercase tracking-wider text-black flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-400"></i>
+                    <span>Votre Panier (<span id="cart-count">2</span>)</span>
+                </h3>
+                <button id="cart-close" class="p-1 text-zinc-400 hover:text-black">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Items lists container -->
+            <div id="cart-items" class="flex-1 overflow-y-auto divide-y divide-zinc-100 my-6">
+                <!-- Dynamic cart content goes here -->
+            </div>
+
+            <!-- Subtotal & Checkout Actions -->
+            <div class="border-t border-zinc-150 pt-4 space-y-4">
+                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    <span>Sous-total</span>
+                    <span id="cart-total" class="text-black font-black text-sm">688,00 €</span>
+                </div>
+                <button onclick="triggerCheckout()" class="w-full py-4 bg-black text-white hover:bg-zinc-800 text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>Procéder au paiement</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL INTERACTION SCRIPT -->
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // Mini Cart items DB
+        let cart = [
+            { name: "Costume Ajusté Double Boutonnage", price: 389.00, quantity: 1, image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=200&auto=format&fit=crop" },
+            { name: "Robe en Soie Sauvage Fluide", price: 299.00, quantity: 1, image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=200&auto=format&fit=crop" }
+        ];
+
+        const drawer = document.getElementById('cart-drawer');
+        const overlay = document.getElementById('cart-overlay');
+        const panel = document.getElementById('cart-panel');
+        const badge = document.getElementById('cart-badge');
+        const cartCount = document.getElementById('cart-count');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+
+        // Render Cart elements
+        function renderCart() {
+            cartItems.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            cart.forEach((item, idx) => {
+                total += item.price * item.quantity;
+                count += item.quantity;
+
+                cartItems.innerHTML += `
+                    <div class="flex gap-4 py-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-16 object-cover rounded-xs bg-zinc-50 border border-zinc-150">
+                        <div class="flex-1 flex flex-col justify-between text-xs">
+                            <div>
+                                <h4 class="font-bold text-zinc-900 line-clamp-1">${item.name}</h4>
+                                <p class="text-[10px] text-zinc-400 mt-0.5">Taille: M | Qte: ${item.quantity}</p>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-1">
+                                <span class="font-bold text-black">${item.price.toFixed(2)} €</span>
+                                <button onclick="removeFromCart(${idx})" class="text-zinc-450 hover:text-red-500 font-semibold underline text-[9px] uppercase tracking-wider">Retirer</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            badge.innerText = count;
+            cartCount.innerText = count;
+            cartTotal.innerText = total.toFixed(2) + ' €';
+        }
+
+        function openDrawer() {
+            drawer.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-40');
+                panel.classList.remove('translate-x-full');
+            }, 50);
+        }
+
+        function closeDrawer() {
+            overlay.classList.remove('opacity-40');
+            overlay.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+            setTimeout(() => {
+                drawer.classList.add('hidden');
+            }, 300);
+        }
+
+        function addToCart(name, price) {
+            // Check if item in cart
+            let exists = cart.find(i => i.name === name);
+            if (exists) {
+                exists.quantity += 1;
+            } else {
+                cart.push({
+                    name,
+                    price,
+                    quantity: 1,
+                    image: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?q=80&w=200&auto=format&fit=crop"
+                });
+            }
+            renderCart();
+            openDrawer();
+            confetti({
+                particleCount: 50,
+                spread: 50,
+                colors: ["#c5a880", "#121212"]
+            });
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ["#c5a880", "#121212", "#ffffff"]
+            });
+        }
+
+        function triggerCheckout() {
+            closeDrawer();
+            confetti({
+                particleCount: 200,
+                spread: 120,
+                origin: { y: 0.5 },
+                colors: ["#c5a880", "#000000"]
+            });
+            alert("Redirection sécurisée vers la page de commande Stripe...");
+        }
+
+        function toggleWish(btn) {
+            btn.classList.toggle('text-zinc-400');
+            btn.classList.toggle('text-red-500');
+            if(btn.classList.contains('text-red-500')) {
+                confetti({
+                    particleCount: 20,
+                    spread: 30,
+                    colors: ["#c5a880"]
+                });
+            }
+        }
+
+        document.getElementById('cart-btn').addEventListener('click', openDrawer);
+        document.getElementById('cart-close').addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+
+        // Initial render
+        renderCart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Journal | Variété Store - Décryptages Mode & Savoir-faire</title>
+    <meta name="description" content="Découvrez notre journal de mode. Entretiens exclusifs, conseils de style, coulisses de l'artisanat et actualités de la création.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#c5a880',
+                            500: '#a98d65',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glassmorphism {
+            background: rgba(251, 251, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-[#fbfbf9] text-zinc-900 font-sans min-h-screen flex flex-col selection:bg-black selection:text-white">
+
+    <!-- TOP BAR ANNOUNCEMENT -->
+    <div class="bg-black text-white text-[10px] uppercase font-bold tracking-[0.2em] py-2.5 text-center px-4 relative z-50">
+        Livraison express offerte en France métropolitaine
+    </div>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-40 w-full border-b border-zinc-150 glassmorphism transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="p-2 -ml-2 lg:hidden text-zinc-800 hover:text-black">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex flex-col items-center">
+                <span class="text-xl md:text-2xl font-black tracking-[0.25em] text-black uppercase font-display">VARIÉTÉ</span>
+                <span class="text-[7px] tracking-[0.4em] text-zinc-500 uppercase -mt-1 font-semibold">STORE</span>
+            </a>
+
+            <!-- Desktop Nav Menu Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-wider text-zinc-800">
+                <a href="index.html" class="hover:text-gold-400 transition-colors">Nouveautés</a>
+                
+                <!-- Homme Dropdown -->
+                <div class="relative group py-4">
+                    <a href="index.html" class="hover:text-gold-400 transition-colors flex items-center gap-1">
+                        <span>Homme</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <!-- Dropdown Panel -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full w-[380px] bg-white border border-zinc-150 shadow-xl rounded-sm p-5 grid grid-cols-2 gap-6 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Collections</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Costumes Tailleur</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Manteaux & Vestes</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Chemises en Lin</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Cachemire & Pulls</a>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Éditoriaux</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Nouveautés Homme</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Le Savoir-Faire</a>
+                                <a href="index.html" class="hover:text-gold-400 text-red-500 transition-colors">Les Pièces Rares</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Femme Dropdown -->
+                <div class="relative group py-4">
+                    <a href="index.html" class="hover:text-gold-400 transition-colors flex items-center gap-1">
+                        <span>Femme</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <!-- Dropdown Panel -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full w-[380px] bg-white border border-zinc-150 shadow-xl rounded-sm p-5 grid grid-cols-2 gap-6 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Collections</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Robes en Soie</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Tailleurs & Vestes</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Cachemire & Pulls</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Robes de Cocktail</a>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Éditoriaux</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Nouveautés Femme</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Tendances de Saison</a>
+                                <a href="index.html" class="hover:text-gold-400 text-red-500 transition-colors">Offres Privées</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enfant Dropdown -->
+                <div class="relative group py-4">
+                    <a href="index.html" class="hover:text-gold-400 transition-colors flex items-center gap-1">
+                        <span>Enfant</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <!-- Dropdown Panel -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full w-[380px] bg-white border border-zinc-150 shadow-xl rounded-sm p-5 grid grid-cols-2 gap-6 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Collections</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Barboteuses en Gaze</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Cachemire Bébé</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Robes Coton Bio</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Ensembles en Lin</a>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest border-b border-zinc-100 pb-1.5">Éditoriaux</h4>
+                            <div class="flex flex-col gap-2.5 text-[10px] font-bold text-zinc-600 uppercase tracking-wider">
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Nouveautés Enfant</a>
+                                <a href="index.html" class="hover:text-gold-400 transition-colors">Coton Biologique</a>
+                                <a href="index.html" class="hover:text-gold-400 text-red-500 transition-colors">Cadeaux de Naissance</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="index.html" class="hover:text-gold-400 transition-colors">À Propos</a>
+                <a href="journal.html" class="text-gold-400 font-bold transition-colors">Le Journal</a>
+            </nav>
+
+            <!-- Utilities -->
+            <div class="flex items-center gap-2 md:gap-4 text-zinc-800">
+                <button class="p-2 hover:text-gold-400 transition-colors hidden sm:block">
+                    <i data-lucide="search" class="w-4.5 h-4.5"></i>
+                </button>
+                <button class="p-2 hover:text-gold-400 transition-colors relative">
+                    <i data-lucide="heart" class="w-4.5 h-4.5"></i>
+                </button>
+                <button id="cart-btn" class="p-2 hover:text-gold-400 transition-colors relative flex items-center">
+                    <i data-lucide="shopping-bag" class="w-4.5 h-4.5"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 w-4 h-4 bg-black text-white text-[8px] font-black rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 space-y-16 py-8">
+        
+        <!-- Header Title -->
+        <div class="text-center max-w-xl mx-auto space-y-3">
+            <h1 class="text-3xl md:text-5xl font-black uppercase tracking-wider font-display text-black">Le Journal</h1>
+            <p class="text-xs md:text-sm text-zinc-550 leading-relaxed font-semibold">
+                Savoir-faire tailleur, guides d'allures et inspirations. L'univers créatif de Variété Store décrypté par notre studio parisien.
+            </p>
+        </div>
+
+        <!-- FEATURED POST (À LA UNE) -->
+        <section id="featured-section" class="grid grid-cols-1 lg:grid-cols-2 gap-8 border border-zinc-150 rounded-sm overflow-hidden bg-white shadow-xs">
+            <div class="relative aspect-square lg:aspect-auto min-h-[350px] bg-zinc-100">
+                <img 
+                    src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=800&auto=format&fit=crop" 
+                    alt="L'art du costume" 
+                    class="absolute inset-0 w-full h-full object-cover"
+                >
+            </div>
+            <div class="p-8 md:p-12 flex flex-col justify-center space-y-4">
+                <span class="text-[9px] text-gold-400 font-bold uppercase tracking-widest bg-gold-400/10 px-2 py-0.5 rounded-xs w-fit">
+                    À la une • Savoir-faire
+                </span>
+                <h2 class="text-2xl md:text-3xl font-black uppercase tracking-wide font-display text-black hover:text-gold-400 transition-colors">
+                    <a href="#" onclick="openPostModal(0); return false;">L'art du Costume Croisé : Un héritage intemporel</a>
+                </h2>
+                <p class="text-xs text-zinc-500 leading-relaxed line-clamp-3 font-medium">
+                    Symbole d'assurance et d'élégance affirmée, le costume croisé fait son grand retour dans le vestiaire contemporain. Découvrez l'histoire et les techniques de découpes de nos tailleurs parisiens.
+                </p>
+                <div class="flex items-center gap-4 text-[9px] text-zinc-450 font-bold uppercase tracking-wider pt-2 border-t border-zinc-100">
+                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 5 min de lecture</span>
+                    <span>•</span>
+                    <span>16 Mai 2026</span>
+                </div>
+                <div class="pt-2">
+                    <a href="#" onclick="openPostModal(0); return false;" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black hover:text-gold-400 transition-colors">
+                        <span>Lire l'article</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARTICLES GRID -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pt-6">
+            <!-- Article 1 -->
+            <div class="flex flex-col bg-white border border-zinc-150 rounded-sm overflow-hidden shadow-xs hover:shadow-md transition-all group">
+                <a href="#" onclick="openPostModal(1); return false;" class="relative aspect-[16/10] bg-zinc-100 overflow-hidden block">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=600&auto=format&fit=crop" alt="Soie" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
+                </a>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-[8px] text-gold-400 font-bold uppercase tracking-widest block">Tendances • Femme</span>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950 group-hover:text-gold-400 transition-colors line-clamp-2">
+                            <a href="#" onclick="openPostModal(1); return false;">Comment Porter la Soie en Été ? Nos Astuces</a>
+                        </h3>
+                        <p class="text-xs text-zinc-550 leading-relaxed line-clamp-2">
+                            Matière noble et aérienne par excellence, la soie sauvage exige une attention particulière pour révéler tout son éclat sous le soleil estival.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between text-[9px] text-zinc-450 uppercase tracking-widest pt-3 border-t border-zinc-100">
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 3 min</span>
+                        <span>12 Mai 2026</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Article 2 -->
+            <div class="flex flex-col bg-white border border-zinc-150 rounded-sm overflow-hidden shadow-xs hover:shadow-md transition-all group">
+                <a href="#" onclick="openPostModal(2); return false;" class="relative aspect-[16/10] bg-zinc-100 overflow-hidden block">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=600&auto=format&fit=crop" alt="Atelier" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
+                </a>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-[8px] text-gold-400 font-bold uppercase tracking-widest block">Artisanat • Coulisses</span>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950 group-hover:text-gold-400 transition-colors line-clamp-2">
+                            <a href="#" onclick="openPostModal(2); return false;">Dans les Coulisses de notre Atelier de Confection</a>
+                        </h3>
+                        <p class="text-xs text-zinc-550 leading-relaxed line-clamp-2">
+                            Immersion totale au cœur de nos ateliers familiaux au Portugal, où l'amour du geste précis donne vie à nos plus beaux modèles.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between text-[9px] text-zinc-450 uppercase tracking-widest pt-3 border-t border-zinc-100">
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 7 min</span>
+                        <span>08 Mai 2026</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Article 3 -->
+            <div class="flex flex-col bg-white border border-zinc-150 rounded-sm overflow-hidden shadow-xs hover:shadow-md transition-all group">
+                <a href="#" onclick="openPostModal(3); return false;" class="relative aspect-[16/10] bg-zinc-100 overflow-hidden block">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop" alt="Laine" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
+                </a>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-[8px] text-gold-400 font-bold uppercase tracking-widest block">Guide de style • Laine</span>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950 group-hover:text-gold-400 transition-colors line-clamp-2">
+                            <a href="#" onclick="openPostModal(3); return false;">Laine Vierge & Cachemire : Guide Entretien</a>
+                        </h3>
+                        <p class="text-xs text-zinc-550 leading-relaxed line-clamp-2">
+                            Conserver le gonflant originel de vos mailles précieuses en cachemire et l'aspect impeccable de vos manteaux structurés en laine vierge.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between text-[9px] text-zinc-450 uppercase tracking-widest pt-3 border-t border-zinc-100">
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 4 min</span>
+                        <span>02 Mai 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 text-zinc-400 border-t border-zinc-900 pt-16 pb-8 font-sans mt-auto">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pb-12 border-b border-zinc-900 grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="flex items-start gap-4">
+                <div class="p-3 rounded-full bg-zinc-900 text-white">
+                    <i data-lucide="truck" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white">Livraison Express</h4>
+                    <p class="text-xs text-zinc-500 mt-1">Offerte dès 150 € d'achat. Expédiée sous 24-48 heures.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="p-3 rounded-full bg-zinc-900 text-white">
+                    <i data-lucide="refresh-cw" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white">Retours Simples</h4>
+                    <p class="text-xs text-zinc-500 mt-1">Échanges et retours offerts sous 30 jours à compter de la réception.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="p-3 rounded-full bg-zinc-900 text-white">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white">Paiement 100% Sécurisé</h4>
+                    <p class="text-xs text-zinc-500 mt-1">Protocoles SSL cryptés via Stripe, Apple Pay, Google Pay.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-8 flex flex-col md:flex-row items-center justify-between text-[10px] text-zinc-600 gap-4 border-t border-zinc-900">
+            <span>© 2026 Variété Store. Tous droits réservés.</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline">Retour à la boutique</a>
+                <a href="#" class="hover:underline">Mentions Légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- READ ARTICLE DETAIL MODAL (MODAL DE LECTURE) -->
+    <div id="read-modal" class="fixed inset-0 z-50 pointer-events-none hidden">
+        <div id="modal-overlay" class="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300 opacity-0 cursor-pointer pointer-events-auto"></div>
+        <div id="modal-panel" class="absolute inset-y-0 right-0 w-full max-w-2xl bg-white shadow-2xl p-6 md:p-10 flex flex-col justify-between transition-transform duration-300 translate-x-full pointer-events-auto overflow-y-auto">
+            
+            <!-- Close btn -->
+            <div class="flex justify-between items-center border-b border-zinc-150 pb-4">
+                <span id="modal-category" class="text-[9px] text-gold-400 font-bold uppercase tracking-widest">Savoir-faire</span>
+                <button id="modal-close" class="p-1 text-zinc-400 hover:text-black">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 space-y-6 py-6 font-sans">
+                <h3 id="modal-title" class="text-xl md:text-2xl font-black uppercase tracking-wide font-display text-black leading-tight"></h3>
+                
+                <div class="flex items-center gap-4 text-[9px] text-zinc-400 font-bold uppercase tracking-wider">
+                    <span id="modal-author flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5"></i> Par Studio Variété</span>
+                    <span>•</span>
+                    <span id="modal-date"></span>
+                </div>
+
+                <div class="relative aspect-[16/9] w-full bg-zinc-100 rounded-xs overflow-hidden">
+                    <img id="modal-image" src="" alt="" class="absolute inset-0 w-full h-full object-cover">
+                </div>
+
+                <div id="modal-body" class="text-xs md:text-sm leading-relaxed text-zinc-650 space-y-4 font-medium border-t border-zinc-100 pt-6">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARTICLES DB & MODAL SCRIPTS -->
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // Articles data simulation
+        const articles = [
+            {
+                title: "L'art du Costume Croisé : Un héritage intemporel",
+                category: "À la une • Savoir-faire",
+                date: "16 Mai 2026",
+                image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=800&auto=format&fit=crop",
+                body: `
+                    <p class="font-bold text-zinc-900 text-sm leading-relaxed">Le costume croisé n'est pas un simple vêtement, c'est une déclaration d'allure. Symbole d'assurance et d'élégance souveraine, il traverse les décennies sans prendre une ride, s'imposant comme la pièce maîtresse du vestiaire masculin contemporain.</p>
+                    <p class="leading-relaxed">Longtemps associé aux cercles d'affaires stricts ou à l'âge d'or d'Hollywood incarné par Cary Grant et Fred Astaire, le veston croisé opère aujourd'hui une mue spectaculaire. Sous l'impulsion de notre studio de création parisien chez <strong>Variété Store</strong>, il s'allège de ses rigidités passées pour épouser l'allure dynamique de l'homme moderne.</p>
+                    
+                    <h4 class="font-bold text-zinc-900 uppercase text-[11px] pt-4 tracking-wider border-b border-zinc-100 pb-1">1. L'Origine et la Noblesse d'un Mythe</h4>
+                    <p class="leading-relaxed">Né des vestes d'uniformes des officiers de la marine de la fin du XIXe siècle, le veston croisé (ou <em>Double-Breasted</em>) fut popularisé dans les années 1920 par le Prince de Galles (futur Édouard VIII), qui osa l'extraire des protocoles stricts pour l'imposer comme le comble du chic décontracté. Sa silhouette caractéristique se définit par un croisement de pans de tissus sur l'avant, maintenus par un boutonnage symétrique.</p>
+                    
+                    <h4 class="font-bold text-zinc-900 uppercase text-[11px] pt-4 tracking-wider border-b border-zinc-100 pb-1">2. L'Architecture Modernisée par Variété Store</h4>
+                    <p class="leading-relaxed">Pour notre nouvelle collection, nos maîtres tailleurs ont entièrement repensé les proportions de cette pièce légendaire :</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-650 my-3">
+                        <li><strong>Le Boutonnage 6x2 :</strong> La configuration reine à six boutons de face dont deux fonctionnels. Nous avons surélevé le bouton de cintrage de 1,5 cm pour élancer les jambes et affiner la taille naturelle.</li>
+                        <li><strong>Les Revers en Pointe :</strong> Larges de 9,5 cm, ces revers dramatiques en pointe (<em>Peak Lapels</em>) structurent la carrure et élargissent visuellement les épaules pour une stature athlétique et affirmée.</li>
+                        <li><strong>Le Montage Semi-Entoilé :</strong> Fini les plastrons thermocollés rigides. Notre entoilage semi-traditionnel (<em>Half-Canvas</em>) à base de crin de cheval offre une souplesse incomparable et permet à la veste de s'adapter progressivement aux lignes de votre corps.</li>
+                    </ul>
+                    
+                    <h4 class="font-bold text-zinc-900 uppercase text-[11px] pt-4 tracking-wider border-b border-zinc-100 pb-1">3. Des Étoffes Italiennes d'Exception</h4>
+                    <p class="leading-relaxed">Un tombé parfait exige une matière d'exception. Nous sélectionnons exclusivement des laines froides mérinos provenant des meilleures filatures de Biella en Italie. Tissées en titrage Super 120s et 130s, ces fibres légères et nerveuses offrent une excellente mémoire de forme : elles résistent naturellement aux froissements du quotidien tout en assurant une thermorégulation optimale, idéale de la fraîcheur printanière aux chaudes journées d'été.</p>
+                    
+                    <h4 class="font-bold text-zinc-900 uppercase text-[11px] pt-4 tracking-wider border-b border-zinc-100 pb-1">4. L'Art de la Sprezzatura : Comment le Porter Aujourd'hui</h4>
+                    <p class="leading-relaxed">La modernité d'un costume croisé réside dans la façon dont vous cassez sa solennité. Osez l'art du décalage :</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-650 my-3">
+                        <li><strong>Le Look Tailleur Pur :</strong> Portez-le boutonné (en laissant toujours le bouton inférieur ouvert) avec une chemise en coton d'Égypte à col italien, une cravate en tricot de soie de couleur mate et une pochette en lin blanc pliée à plat.</li>
+                        <li><strong>L'Allure Riviera :</strong> Associez la veste croisée ouverte à un t-shirt en lin beige ultra-fin, un pantalon blanc en coton blanc cassé et des mocassins en daim souple portés pieds nus.</li>
+                        <li><strong>L'Élégance Intellectuelle :</strong> En mi-saison, glissez un pull à col roulé extra-fin en cachemire noir ou anthracite sous votre costume pour une silhouette minimaliste, chic et intemporelle.</li>
+                    </ul>
+                    <p class="leading-relaxed pt-2">En mariant la rigueur du savoir-faire traditionnel à la décontraction des coupes contemporaines, Variété Store réaffirme que le style n'est pas une question de mode passagère, mais d'héritage vivant.</p>
+                `
+            },
+            {
+                title: "Comment Porter la Soie en Été ? Nos Astuces",
+                category: "Tendances • Femme",
+                date: "12 Mai 2026",
+                image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=800&auto=format&fit=crop",
+                body: `
+                    <p class="font-bold text-zinc-900 text-sm">La soie est la reine incontestée des matières estivales. Légère, fluide et d'une douceur inégalée sur la peau, elle offre une sensation de fraîcheur constante.</p>
+                    <p>Cependant, sa délicatesse nécessite un savoir-faire d'association pour éviter les fautes de style et conserver son allure haut de gamme.</p>
+                    <h4 class="font-bold text-zinc-900 uppercase text-[11px] pt-4 tracking-wider">Associer les textures</h4>
+                    <p>Pour un look de journée réussi, associez votre jupe fluide en soie sauvage à une maille fine en coton ou un t-shirt en lin de lin structuré. Le contraste des matières apportera une profondeur immédiate à votre silhouette.</p>
+                `
+            },
+            {
+                title: "Dans les Coulisses de notre Atelier de Confection",
+                category: "Artisanat • Coulisses",
+                date: "08 Mai 2026",
+                image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop",
+                body: `
+                    <p class="font-bold text-zinc-900 text-sm">Chez Variété Store, nous croyons en la transparence totale. C'est pourquoi nous vous ouvrons les portes de notre principal atelier situé dans le nord du Portugal.</p>
+                    <p>Spécialisé dans le flou et le prêt-à-porter haut de gamme depuis plus de trois générations, cet atelier familial perpétue des techniques de coutures traditionnelles exceptionnelles.</p>
+                    <p>De la découpe des patrons au laser jusqu'aux finitions faites main, chaque vêtement passe entre les mains rigoureuses d'artisans passionnés avant de vous être expédié.</p>
+                `
+            },
+            {
+                title: "Laine Vierge & Cachemire : Guide Entretien",
+                category: "Guide de style • Laine",
+                date: "02 Mai 2026",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800&auto=format&fit=crop",
+                body: `
+                    <p class="font-bold text-zinc-900 text-sm">Les belles matières sont un investissement de style. Pour qu'elles durent toute une vie, leur entretien nécessite des gestes spécifiques.</p>
+                    <h4 class="font-bold text-zinc-900 uppercase text-[11px] pt-4 tracking-wider">Le lavage du Cachemire</h4>
+                    <p>Contrairement aux idées reçues, le cachemire adore l'eau ! Lavez-le régulièrement après l'avoir porté 3 ou 4 fois en machine, programme laine à froid, avec une dose minimale de lessive spécifique et sans adoucissant. Faites-le sécher à plat sur une serviette, à l'abri du soleil.</p>
+                `
+            }
+        ];
+
+        const modal = document.getElementById('read-modal');
+        const overlay = document.getElementById('modal-overlay');
+        const panel = document.getElementById('modal-panel');
+
+        function openPostModal(idx) {
+            const art = articles[idx];
+            document.getElementById('modal-category').innerText = art.category;
+            document.getElementById('modal-title').innerText = art.title;
+            document.getElementById('modal-date').innerText = art.date;
+            document.getElementById('modal-image').src = art.image;
+            document.getElementById('modal-body').innerHTML = art.body;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-40');
+                panel.classList.remove('translate-x-full');
+            }, 50);
+        }
+
+        function closeModal() {
+            overlay.classList.remove('opacity-40');
+            overlay.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        overlay.addEventListener('click', closeModal);
+    </script>
+</body>
+</html>
